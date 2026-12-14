@@ -1,0 +1,9 @@
+# 대회 비서 (Contest Secretary)
+#
+# Default mock mode needs NO dependencies and NO API key:
+#   python3 run_demo.py --all
+#
+# Optional: real-model mode with LangChain Deep Agents
+# (agent/deepagents_adapter.py). Uncomment to install:
+# deepagents>=0.2
+# langchain-anthropic>=0.3   # or langchain-openai, matching your key
