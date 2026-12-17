@@ -1,0 +1,563 @@
+{
+  "scenario": "weekly_review",
+  "run_at": "2026-12-14T18:00:00+09:00",
+  "model": "mock-rule-based (no API key)",
+  "plan": [
+    {
+      "content": "마감이 임박한 대회·해커톤부터 확인한다 (deadline_watcher)",
+      "status": "completed",
+      "detail": "deadline_watcher: 14건 확인"
+    },
+    {
+      "content": "오늘 남은 제출 기회와 현재 점수·순위를 확인한다 (budget_tracker)",
+      "status": "completed",
+      "detail": "budget_tracker: 18건 확인"
+    },
+    {
+      "content": "오늘의 정기 작업(커뮤니티 활동 등)을 확인한다 (community_checker)",
+      "status": "completed",
+      "detail": "community_checker: 1건 확인"
+    },
+    {
+      "content": "이번 주 점수·순위 변화를 요약한다",
+      "status": "completed",
+      "detail": "체크리스트 4건"
+    },
+    {
+      "content": "다음 주 마감과 준비물을 정리한다",
+      "status": "completed",
+      "detail": "승인 요청 1건 처리"
+    }
+  ],
+  "plan_history": [
+    {
+      "event": "write_todos",
+      "todos": [
+        {
+          "content": "마감이 임박한 대회·해커톤부터 확인한다 (deadline_watcher)",
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "content": "오늘 남은 제출 기회와 현재 점수·순위를 확인한다 (budget_tracker)",
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "content": "오늘의 정기 작업(커뮤니티 활동 등)을 확인한다 (community_checker)",
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "content": "이번 주 점수·순위 변화를 요약한다",
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "content": "다음 주 마감과 준비물을 정리한다",
+          "status": "pending",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "event": "todo_update",
+      "index": 0,
+      "todo": {
+        "content": "마감이 임박한 대회·해커톤부터 확인한다 (deadline_watcher)",
+        "status": "in_progress",
+        "detail": ""
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 0,
+      "todo": {
+        "content": "마감이 임박한 대회·해커톤부터 확인한다 (deadline_watcher)",
+        "status": "completed",
+        "detail": "deadline_watcher: 14건 확인"
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 1,
+      "todo": {
+        "content": "오늘 남은 제출 기회와 현재 점수·순위를 확인한다 (budget_tracker)",
+        "status": "in_progress",
+        "detail": ""
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 1,
+      "todo": {
+        "content": "오늘 남은 제출 기회와 현재 점수·순위를 확인한다 (budget_tracker)",
+        "status": "completed",
+        "detail": "budget_tracker: 18건 확인"
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 2,
+      "todo": {
+        "content": "오늘의 정기 작업(커뮤니티 활동 등)을 확인한다 (community_checker)",
+        "status": "in_progress",
+        "detail": ""
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 2,
+      "todo": {
+        "content": "오늘의 정기 작업(커뮤니티 활동 등)을 확인한다 (community_checker)",
+        "status": "completed",
+        "detail": "community_checker: 1건 확인"
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 3,
+      "todo": {
+        "content": "이번 주 점수·순위 변화를 요약한다",
+        "status": "completed",
+        "detail": "체크리스트 4건"
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 4,
+      "todo": {
+        "content": "다음 주 마감과 준비물을 정리한다",
+        "status": "in_progress",
+        "detail": ""
+      }
+    },
+    {
+      "event": "todo_update",
+      "index": 4,
+      "todo": {
+        "content": "다음 주 마감과 준비물을 정리한다",
+        "status": "completed",
+        "detail": "승인 요청 1건 처리"
+      }
+    }
+  ],
+  "findings": {
+    "deadline_watcher": [
+      {
+        "kind": "competition_deadline",
+        "id": "enveda-casmi26",
+        "name": "Enveda CASMI26 Molecule ID",
+        "deadline": "2026-12-15T08:59:00+09:00",
+        "days_left": 0.62,
+        "level": "urgent",
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "hackathon_deadline",
+        "id": "quantum-bridge",
+        "name": "Europe-Asia Quantum Bridge Hackathon 2027",
+        "deadline": "2026-12-21T07:59:00+09:00",
+        "days_left": 6.58,
+        "level": "near",
+        "status": "draft_ready",
+        "missing": [
+          "resume_or_linkedin_link"
+        ],
+        "source": "hackathons_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "hackathon_deadline",
+        "id": "langchain-personal-agent",
+        "name": "LangChain Personal Agent Hackathon",
+        "deadline": "2026-12-21T20:00:00+09:00",
+        "days_left": 7.08,
+        "level": "near",
+        "status": "building",
+        "missing": [
+          "demo_video",
+          "public_repo"
+        ],
+        "source": "hackathons_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "hackathon_deadline",
+        "id": "dacon-human-in-the-loop",
+        "name": "DACON Monthly: HUMAN IN THE LOOP",
+        "deadline": "2027-01-04T10:00:00+09:00",
+        "days_left": 20.67,
+        "level": "later",
+        "status": "proposal_ready",
+        "missing": [
+          "kcb_phone_identity_verification"
+        ],
+        "source": "hackathons_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "physical-engineering",
+        "name": "Physical Engineering's Last Exam",
+        "deadline": "2027-01-05T08:59:00+09:00",
+        "days_left": 21.62,
+        "level": "later",
+        "status": "not_submitted",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "nfl-big-data-bowl-2027",
+        "name": "NFL Big Data Bowl 2027",
+        "deadline": "2027-01-07T08:59:00+09:00",
+        "days_left": 23.62,
+        "level": "later",
+        "status": "submitted_writeup",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "pokemon-tcg-playground",
+        "name": "Pokémon TCG AI Battle Playground",
+        "deadline": "2027-01-08T08:59:00+09:00",
+        "days_left": 24.62,
+        "level": "later",
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "hackathon_deadline",
+        "id": "superb-ai-bdai",
+        "name": "Superb AI x BDAI Vision AI Hackathon",
+        "deadline": "2027-01-10T23:59:00+09:00",
+        "days_left": 27.25,
+        "level": "later",
+        "status": "draft_ready",
+        "missing": [
+          "bdai_site_login"
+        ],
+        "source": "hackathons_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "name-that-llm",
+        "name": "Name That LLM",
+        "deadline": "2027-01-14T08:59:00+09:00",
+        "days_left": 30.62,
+        "level": "later",
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "hackathon_deadline",
+        "id": "aws-amplify-your-ideas",
+        "name": "AWS Amplify Your Ideas",
+        "deadline": "2027-01-15T16:59:00+09:00",
+        "days_left": 31.96,
+        "level": "later",
+        "status": "building",
+        "missing": [
+          "deployed_url",
+          "demo_video"
+        ],
+        "source": "hackathons_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "quantum-circuit",
+        "name": "Google Quantum Circuit Compilation",
+        "deadline": "2027-01-20T08:59:00+09:00",
+        "days_left": 36.62,
+        "level": "later",
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "santa-2026",
+        "name": "Santa 2026",
+        "deadline": "2027-01-28T08:59:00+09:00",
+        "days_left": 44.62,
+        "level": "later",
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "generalist-gaming-agent",
+        "name": "Generalist Gaming Agent",
+        "deadline": "2027-03-01T08:59:00+09:00",
+        "days_left": 76.62,
+        "level": "later",
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      },
+      {
+        "kind": "competition_deadline",
+        "id": "squares-in-squares",
+        "name": "Squares in Squares",
+        "deadline": "2027-07-18T08:59:00+09:00",
+        "days_left": 215.62,
+        "level": "later",
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "deadline_watcher"
+      }
+    ],
+    "budget_tracker": [
+      {
+        "kind": "submission_budget",
+        "id": "enveda-casmi26",
+        "name": "Enveda CASMI26 Molecule ID",
+        "daily_limit": 5,
+        "used_today": 1,
+        "remaining_today": 4,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "physical-engineering",
+        "name": "Physical Engineering's Last Exam",
+        "daily_limit": 1,
+        "used_today": 0,
+        "remaining_today": 1,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "nfl-big-data-bowl-2027",
+        "name": "NFL Big Data Bowl 2027",
+        "daily_limit": 5,
+        "used_today": 0,
+        "remaining_today": 5,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "pokemon-tcg-playground",
+        "name": "Pokémon TCG AI Battle Playground",
+        "daily_limit": 5,
+        "used_today": 0,
+        "remaining_today": 5,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "name-that-llm",
+        "name": "Name That LLM",
+        "daily_limit": 5,
+        "used_today": 1,
+        "remaining_today": 4,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "quantum-circuit",
+        "name": "Google Quantum Circuit Compilation",
+        "daily_limit": 5,
+        "used_today": 0,
+        "remaining_today": 5,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "santa-2026",
+        "name": "Santa 2026",
+        "daily_limit": 100,
+        "used_today": 2,
+        "remaining_today": 98,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "generalist-gaming-agent",
+        "name": "Generalist Gaming Agent",
+        "daily_limit": 5,
+        "used_today": 1,
+        "remaining_today": 4,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "submission_budget",
+        "id": "squares-in-squares",
+        "name": "Squares in Squares",
+        "daily_limit": 10,
+        "used_today": 1,
+        "remaining_today": 9,
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "enveda-casmi26",
+        "name": "Enveda CASMI26 Molecule ID",
+        "best_score": 0.532,
+        "score_direction": "higher_is_better",
+        "rank": 1458,
+        "total_teams": 7319,
+        "top_percentile": 19.9,
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "physical-engineering",
+        "name": "Physical Engineering's Last Exam",
+        "best_score": null,
+        "score_direction": "higher_is_better",
+        "rank": null,
+        "total_teams": null,
+        "top_percentile": null,
+        "status": "not_submitted",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "nfl-big-data-bowl-2027",
+        "name": "NFL Big Data Bowl 2027",
+        "best_score": null,
+        "score_direction": "higher_is_better",
+        "rank": null,
+        "total_teams": null,
+        "top_percentile": null,
+        "status": "submitted_writeup",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "pokemon-tcg-playground",
+        "name": "Pokémon TCG AI Battle Playground",
+        "best_score": 920.7,
+        "score_direction": "higher_is_better",
+        "rank": 393,
+        "total_teams": 1020,
+        "top_percentile": 38.5,
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "name-that-llm",
+        "name": "Name That LLM",
+        "best_score": 0.588,
+        "score_direction": "higher_is_better",
+        "rank": 5481,
+        "total_teams": 9318,
+        "top_percentile": 58.8,
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "quantum-circuit",
+        "name": "Google Quantum Circuit Compilation",
+        "best_score": 1.5987,
+        "score_direction": "higher_is_better",
+        "rank": 4150,
+        "total_teams": 4593,
+        "top_percentile": 90.4,
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "santa-2026",
+        "name": "Santa 2026",
+        "best_score": 124502,
+        "score_direction": "lower_is_better",
+        "rank": 669,
+        "total_teams": 5664,
+        "top_percentile": 11.8,
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "generalist-gaming-agent",
+        "name": "Generalist Gaming Agent",
+        "best_score": 0.042,
+        "score_direction": "higher_is_better",
+        "rank": 2338,
+        "total_teams": 2533,
+        "top_percentile": 92.3,
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      },
+      {
+        "kind": "scoreboard",
+        "id": "squares-in-squares",
+        "name": "Squares in Squares",
+        "best_score": 22.0743919049,
+        "score_direction": "lower_is_better",
+        "rank": 222,
+        "total_teams": 3063,
+        "top_percentile": 7.2,
+        "status": "active",
+        "source": "competitions_sample.json",
+        "subagent": "budget_tracker"
+      }
+    ],
+    "community_checker": [
+      {
+        "kind": "daily_routine",
+        "id": "aws-builder-community",
+        "name": "AWS Builder Center 커뮤니티 댓글/좋아요",
+        "due_time": "11:00",
+        "state": "overdue",
+        "note": "Check by 11:00 KST; if not done, draft a comment and ask before posting.",
+        "source": "user_profile_sample.json",
+        "subagent": "community_checker"
+      }
+    ]
+  },
+  "checklist": [
+    "Enveda CASMI26 Molecule ID — 마감까지 15시간 · 오늘 제출 4회 남음",
+    "Europe-Asia Quantum Bridge Hackathon 2027 — D-6 · 부족한 것: resume_or_linkedin_link",
+    "LangChain Personal Agent Hackathon — D-7 · 부족한 것: demo_video, public_repo",
+    "AWS Builder Center 커뮤니티 댓글/좋아요 — 11:00 지남, 아직 안 됨"
+  ],
+  "quiet": false,
+  "approval_requests": [
+    {
+      "action": "post_comment",
+      "target": "aws-builder-community",
+      "summary": "AWS Builder Center 커뮤니티 댓글/좋아요 댓글 초안을 게시할까요?",
+      "evidence": "정기 작업이 11:00를 넘겼고 아직 완료되지 않았습니다. 게시 전 승인이 필요합니다.",
+      "decision": "waiting",
+      "decided_by": "no approval given; agent waits"
+    }
+  ],
+  "actions_taken": [],
+  "actions_waiting": [
+    "대기 중: AWS Builder Center 커뮤니티 댓글/좋아요 댓글 초안을 게시할까요? (결정: waiting)"
+  ],
+  "actions_declined": []
+}
