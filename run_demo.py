@@ -11,9 +11,10 @@ Examples:
   python3 run_demo.py --scenario deadline_alert
   python3 run_demo.py --scenario approval_request          # agent waits
   python3 run_demo.py --scenario approval_request --approve
+  python3 run_demo.py --scenario approval_request --decline  # rejected: cancelled, not re-asked
   python3 run_demo.py --scenario quiet_day
   python3 run_demo.py --scenario weekly_review
-  python3 run_demo.py --all                                # all six
+  python3 run_demo.py --all                                # all seven records
 """
 
 from __future__ import annotations
@@ -73,7 +74,8 @@ def run_scenario(name: str, approval_mode: str = "wait") -> tuple[Path, Path]:
         improvement=cfg.get("improvement"),
     )
     stamp = cfg["now"].strftime("%Y%m%d_%H%M")
-    suffix = "_approved" if approval_mode == "approve" else ""
+    suffix = {"approve": "_approved", "decline": "_declined"}.get(
+        approval_mode, "")
     json_path, md_path = write_record(
         ROOT / "runs", stamp, name + suffix,
         result["trace"], result["briefing_md"],
@@ -90,11 +92,14 @@ def main() -> None:
                         default="morning_briefing")
     parser.add_argument("--approve", action="store_true",
                         help="mock policy: approve consequential actions")
+    parser.add_argument("--decline", action="store_true",
+                        help="mock policy: decline consequential actions "
+                             "(cancelled and never re-asked)")
     parser.add_argument("--interactive", action="store_true",
                         help="ask for approval on the terminal")
     parser.add_argument("--all", action="store_true",
-                        help="run every scenario (approval_request twice: "
-                             "waiting, then approved)")
+                        help="run every scenario (approval_request three times: "
+                             "waiting, approved, then declined)")
     args = parser.parse_args()
 
     if args.all:
@@ -103,10 +108,13 @@ def main() -> None:
             run_scenario(name)
         print(f"\n{'=' * 70}\n# approval_request (approved)\n")
         run_scenario("approval_request", approval_mode="approve")
+        print(f"\n{'=' * 70}\n# approval_request (declined)\n")
+        run_scenario("approval_request", approval_mode="decline")
         return
 
     mode = "approve" if args.approve else (
-        "interactive" if args.interactive else "wait")
+        "decline" if args.decline else (
+            "interactive" if args.interactive else "wait"))
     run_scenario(args.scenario, approval_mode=mode)
 
 

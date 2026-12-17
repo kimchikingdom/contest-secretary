@@ -35,8 +35,8 @@ data/
   competitions_sample.json   Kaggle 대회 9개 샘플 (마감·한도·점수·순위)
   hackathons_sample.json     해커톤 마감 샘플
   user_profile_sample.json   개인화 프로필·정책 (연락처 정보 없음)
-runs/                        실제 실행으로 생성된 실행 기록 6건
-tests/test_secretary.py      스모크 테스트 5건
+runs/                        실제 실행으로 생성된 실행 기록 7건
+tests/test_secretary.py      스모크 테스트 6건
 WRITEUP.md                   10페이지 분량 write-up 초안
 ```
 
@@ -55,6 +55,7 @@ python3 run_demo.py --scenario morning_briefing    # 아침 브리핑
 python3 run_demo.py --scenario deadline_alert      # 정기 작업 지남 → 승인 요청
 python3 run_demo.py --scenario approval_request    # 승인 없어 기다리는 순간
 python3 run_demo.py --scenario approval_request --approve   # 승인 후 실행
+python3 run_demo.py --scenario approval_request --decline   # 거절됨 → 취소, 다시 묻지 않음
 python3 run_demo.py --scenario approval_request --interactive  # 터미널에서 직접 승인
 python3 run_demo.py --scenario weekly_review
 python3 run_demo.py --scenario quiet_day           # 조용히 종료하는 날
