@@ -53,6 +53,22 @@ class SecretaryTest(unittest.TestCase):
         )
         self.assertTrue(result["trace"]["actions_taken"])
 
+    def test_agent_respects_rejection(self):
+        sec = ContestSecretary(self.state, approval_mode="decline")
+        result = sec.run(
+            "approval_request",
+            datetime(2026, 12, 14, 15, 0, tzinfo=KST),
+            improvement={"competition_id": "santa-2026",
+                         "description": "validated merge"},
+        )
+        trace = result["trace"]
+        self.assertTrue(any(r["decision"] == "declined"
+                            for r in trace["approval_requests"]))
+        self.assertEqual(trace["actions_taken"], [])
+        self.assertEqual(trace["actions_waiting"], [])
+        self.assertTrue(trace["actions_declined"])
+        self.assertIn("다시 묻지 않습니다", result["briefing_md"])
+
     def test_quiet_day_stays_quiet(self):
         import copy
         state = copy.deepcopy(self.state)
