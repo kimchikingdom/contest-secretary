@@ -83,6 +83,7 @@ class ContestSecretary:
         checklist: list[str] = []
         actions_taken: list[str] = []
         actions_waiting: list[str] = []
+        actions_declined: list[str] = []
 
         if quiet and scenario == "quiet_day":
             actions_taken.append(
@@ -128,6 +129,11 @@ class ContestSecretary:
                 )
                 if req.decision == "approved":
                     actions_taken.append(f"승인됨: {req.summary}")
+                elif req.decision == "declined":
+                    actions_declined.append(
+                        f"거절됨: {req.summary} — 게시하지 않고, "
+                        "같은 요청을 다시 묻지 않습니다."
+                    )
                 else:
                     actions_waiting.append(
                         f"대기 중: {req.summary} (결정: {req.decision})"
@@ -158,6 +164,11 @@ class ContestSecretary:
                     actions_taken.append(
                         f"승인됨: {comp['name']} 제출 (초안: {note['draft']})"
                     )
+                elif req.decision == "declined":
+                    actions_declined.append(
+                        f"거절됨: {comp['name']} 제출 — 제출하지 않고 "
+                        "취소했으며, 같은 개선을 다시 묻지 않습니다."
+                    )
                 else:
                     actions_waiting.append(
                         f"대기 중: {comp['name']} 제출 — 승인이 없어 "
@@ -184,6 +195,7 @@ class ContestSecretary:
             "approval_requests": [r.to_dict() for r in self.gate.requests],
             "actions_taken": actions_taken,
             "actions_waiting": actions_waiting,
+            "actions_declined": actions_declined,
         }
         briefing = self._render_briefing(scenario, now, trace)
         return {"trace": trace, "briefing_md": briefing}
@@ -223,7 +235,9 @@ class ContestSecretary:
         lines += ["", "## 실행한 것 / 기다리는 것"]
         lines += [f"- 실행: {a}" for a in trace["actions_taken"]]
         lines += [f"- 대기: {a}" for a in trace["actions_waiting"]]
-        if not trace["actions_taken"] and not trace["actions_waiting"]:
+        lines += [f"- 거절: {a}" for a in trace.get("actions_declined", [])]
+        if (not trace["actions_taken"] and not trace["actions_waiting"]
+                and not trace.get("actions_declined")):
             lines.append("- 없음")
         lines += [
             "",
